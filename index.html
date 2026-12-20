@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easebench — MSIFY Studios</title>
+  <meta name="description" content="Adjust a cubic Bézier curve, preview the motion against linear timing and copy the CSS.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="ease.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Easebench</h1>
+    <a href="https://github.com/msify" aria-label="MSIFY Studios on GitHub">
+      <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M0 22 9 2h6L6 22zm9 0 9-20h6l-9 20zm9 0 7-15 7 15z"/></svg>
+      MSIFY
+    </a>
+  </header>
+  <div class="work">
+    <section class="plot" aria-label="Curve editor">
+      <svg id="chart" viewBox="-27 -87 404 524" role="img" aria-label="Easing curve with time on the horizontal axis and progress on the vertical axis">
+        <defs>
+          <pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse">
+            <path d="M35 0 H0 V35" fill="none" stroke="#b8c4d9" stroke-width="1.3"/>
+          </pattern>
+        </defs>
+        <rect width="350" height="350" fill="url(#grid)" stroke="#b8c4d9"/>
+        <path d="M0 350 L350 0" stroke="#707d96" stroke-dasharray="4 5"/>
+        <path id="guides" stroke="#293146" stroke-width="1.8" fill="none"/>
+        <path id="curve" stroke="#304be3" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="probe" stroke="#304be3" stroke-dasharray="3 4" fill="none"/>
+        <circle id="point" r="7" fill="#304be3" stroke="white" stroke-width="2"/>
+        <circle class="handle" r="10" fill="#fc673d" stroke="#30291e" stroke-width="1.6"/>
+        <circle class="handle" r="10" fill="#fc673d" stroke="#30291e" stroke-width="1.6"/>
+      </svg>
+      <div class="coordinates">
+        <label>X₁<input id="x1" aria-label="First control X" type="number" min="0" max="1" step="0.01"></label>
+        <label>Y₁<input id="y1" aria-label="First control Y" type="number" min="-0.2" max="1.2" step="0.01"></label>
+        <label>X₂<input id="x2" aria-label="Second control X" type="number" min="0" max="1" step="0.01"></label>
+        <label>Y₂<input id="y2" aria-label="Second control Y" type="number" min="-0.2" max="1.2" step="0.01"></label>
+      </div>
+    </section>
+    <section class="controls" aria-label="Motion comparison">
+      <div id="presets" role="group" aria-label="Curve presets"></div>
+      <div class="row">
+        <label for="duration">Duration</label>
+        <output for="duration" id="time"></output>
+      </div>
+      <input type="range" id="duration" min="100" max="3000" step="50" value="800">
+      <div class="race">
+        <div class="row">Your curve <span id="easedProgress"></span></div>
+        <div class="track"><i id="eased"></i></div>
+        <div class="row">Linear <span id="linearProgress"></span></div>
+        <div class="track"><i id="linear"></i></div>
+      </div>
+      <div class="row playback">
+        <button id="play">Play</button>
+        <input type="range" id="scrub" aria-label="Preview time" min="0" max="1000" value="420">
+      </div>
+      <div class="snippet">
+        <div class="row"><strong>CSS transition</strong><button id="copy">Copy CSS</button></div>
+        <code tabindex="0" id="css"></code>
+        <div role="status"></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

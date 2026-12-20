@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+:root { --blue: #304be3; --ink: #192031; --line: #c7c9d0; }
+body { margin: 0; color: var(--ink); background: #f7f6f1; font: 16px "Segoe UI", Arial, sans-serif; }
+main { width: min(1240px, 92%); margin: auto; padding: 3vw 0 40px; }
+header, header a, .row, #presets, .coordinates { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { margin-bottom: 2.5vw; }
+header a { font: 900 20px Arial,sans-serif; letter-spacing: -.05em; color: inherit; text-decoration: none; gap: 8px; }
+header svg { color: var(--blue); }
+h1 { font: 600 clamp(30px, 4vw, 48px)/1.22 "Segoe UI",sans-serif; letter-spacing: -.06em; margin: 0; }
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 108px); align-items: center; }
+.plot { background: #e7ecfa; border-radius: 12px; padding: 0 5% 5%; }
+#chart { display: block; width: 100%; max-height: 60vh; overflow: visible; }
+.handle { cursor: grab; touch-action: none; }
+.handle:active { cursor: grabbing; }
+.coordinates { gap: 8px; }
+.coordinates label { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+input, button { font: inherit; color: inherit; border-radius: 7px; }
+button { cursor: pointer; min-height: 44px; padding: 8px 15px; background: transparent; border: 1px solid #a8abb6; font-size: 15px; font-weight: 600; }
+button:hover { border-color: var(--blue); }
+#presets { gap: 7px; margin-bottom: 35px; flex-wrap: wrap; }
+#presets button { padding: 8px 12px; flex: auto; }
+[aria-pressed=true], #play { background: var(--blue); color: white; border-color: var(--blue); }
+input[type=number] { display: block; background: #ffffffad; border: 1px solid #bec6dc; margin-top: 6px; min-height: 42px; width: 100%; padding: 6px; font-size: 16px; }
+input[type=range] { accent-color: var(--blue); width: 100%; margin: 0; height: 36px; cursor: pointer; }
+:focus-visible { outline: 3px solid #ad4607; outline-offset: 3px; }
+.row { font-weight: 600; font-variant-numeric: tabular-nums; }
+output, .race span { font-family: Consolas, monospace; }
+.race { border-block: 1px solid var(--line); margin: 22px 0; padding: 28px 0 11px; }
+.track { position: relative; height: 3px; margin: 23px 25px 32px; background: #d9d9db; }
+.track i { position: absolute; top: 50%; width: 24px; height: 24px; transform: translate(-50%,-50%); border-radius: 50%; background: var(--blue); }
+#linear { background: #697080; }
+#play { min-width: 95px; }
+.playback { gap: 22px; }
+.snippet { margin-top: 32px; background: #1b2233; color: white; padding: 18px 22px 22px; border-radius: 10px; }
+#copy { border-color: #667187; }
+#copy:hover { border-color: white; }
+code { display: block; font: 16px/1.6 Consolas, monospace; color: #c4d4ff; margin-top: 14px; overflow-wrap: anywhere; white-space: pre-wrap; user-select: all; }
+[role=status]:not(:empty) { padding-top: 8px; font-size: 14px; }
+@media(max-width: 760px) {
+  main { max-width: 530px; padding-top: 18px; }
+  header { margin-bottom: 20px; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  header a { font-size: 16px; gap: 4px; }
+  header svg { width: 23px; }
+  #chart { max-height: 46vh; }
+  #presets { margin-bottom: 20px; }
+  .coordinates { gap: 5px; }
+  .coordinates input { padding: 3px; }
+}
